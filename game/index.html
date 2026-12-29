@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fjordlight Curling</title>
+<style>
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: #0d1b24;
+    overflow: hidden;
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Georgia, "Times New Roman", serif;
+  }
+  /* Full-window canvas, letterboxed while keeping the 1280x800 aspect. */
+  #rink {
+    display: block;
+    max-width: 100vw;
+    max-height: 100vh;
+    width: auto;
+    height: auto;
+    aspect-ratio: 1280 / 800;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.65);
+    cursor: crosshair;
+    background: #cfeaf3;
+    touch-action: none;
+  }
+  noscript {
+    color: #eaf6fa;
+    padding: 2rem;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+<canvas id="rink" width="1280" height="800"
+        aria-label="Fjordlight Curling — top-down curling sheet"></canvas>
+<noscript>Fjordlight Curling needs JavaScript enabled to play.</noscript>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
