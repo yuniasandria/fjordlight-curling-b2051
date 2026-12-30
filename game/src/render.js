@@ -19,10 +19,14 @@ export const SHEET_RECT = {
   h: CANVAS.height - HUD_TOP - METER_BOTTOM,
 };
 
+// View range: show extra ice past the back line so the whole house fits
+// inside the canvas at the vertical scale (right edge of the rings needs margin).
+const VIEW_X_MAX = 47;
+
 // --- World -> screen transform ------------------------------------------
 // sheet x runs left->right, y runs top->bottom (yMin is the far side line).
 export function worldToScreen(wx, wy) {
-  const sx = SHEET_RECT.x + ((wx - SHEET.xMin) / (SHEET.xMax - SHEET.xMin)) * SHEET_RECT.w;
+  const sx = SHEET_RECT.x + ((wx - SHEET.xMin) / (VIEW_X_MAX - SHEET.xMin)) * SHEET_RECT.w;
   const sy = SHEET_RECT.y + ((wy - SHEET.yMin) / (SHEET.yMax - SHEET.yMin)) * SHEET_RECT.h;
   return { x: sx, y: sy };
 }
@@ -34,7 +38,7 @@ export function metresToPx(m) { return m * SCALE_Y; }
 
 // Screen -> world (pointer input, aim lines).
 export function screenToWorld(sx, sy) {
-  const wx = SHEET.xMin + ((sx - SHEET_RECT.x) / SHEET_RECT.w) * (SHEET.xMax - SHEET.xMin);
+  const wx = SHEET.xMin + ((sx - SHEET_RECT.x) / SHEET_RECT.w) * (VIEW_X_MAX - SHEET.xMin);
   const wy = SHEET.yMin + ((sy - SHEET_RECT.y) / SHEET_RECT.h) * (SHEET.yMax - SHEET.yMin);
   return { x: wx, y: wy };
 }
